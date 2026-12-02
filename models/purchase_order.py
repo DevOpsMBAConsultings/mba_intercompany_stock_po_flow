@@ -10,6 +10,12 @@ class PurchaseOrder(models.Model):
         readonly=True,
         copy=False,
     )
+    intercompany_source_sale_id = fields.Many2one(
+        comodel_name='sale.order',
+        string='Source Customer Sale Order',
+        readonly=True,
+        copy=False,
+    )
 
     def button_confirm(self):
         res = super().button_confirm()
@@ -65,6 +71,8 @@ class PurchaseOrder(models.Model):
 
             if target_company.intercompany_auto_confirm_so:
                 sale_order.sudo().with_company(target_company).action_confirm()
+                if target_company.intercompany_auto_validate_so_picking:
+                    sale_order.sudo().with_company(target_company)._auto_validate_intercompany_pickings()
 
     def _prepare_intercompany_sale_order_vals(self, target_company):
         """Prepare values for the mirror Sale Order in target_company."""

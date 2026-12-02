@@ -7,6 +7,28 @@
         <field name="arch" type="xml">
             <xpath expr="//block[@name='purchase_setting_container']" position="after">
                 <block title="Inter-Company Automation" name="mba_intercompany_stock_po_flow_block">
+                    <setting id="mba_intercompany_po_from_so_setting"
+                             company_dependent="1"
+                             help="When confirming a Sale Order with insufficient stock for products supplied by another company, automatically create a Purchase Order.">
+                        <field name="intercompany_po_from_so"/>
+                        <div class="content-group" invisible="not intercompany_po_from_so">
+                            <div class="mt16">
+                                <field name="intercompany_auto_confirm_po"/>
+                                <label for="intercompany_auto_confirm_po" class="ms-2"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="mba_intercompany_auto_validate_in_setting"
+                             company_dependent="1"
+                             help="Automatically validate the incoming receipt in this company when the supplying company validates its delivery.">
+                        <field name="intercompany_auto_validate_in"/>
+                        <div class="content-group" invisible="not intercompany_auto_validate_in">
+                            <div class="mt16">
+                                <field name="intercompany_auto_validate_out"/>
+                                <label for="intercompany_auto_validate_out" class="ms-2"/>
+                            </div>
+                        </div>
+                    </setting>
                     <setting id="mba_intercompany_so_from_po_setting"
                              company_dependent="1"
                              help="Automatically create a Sale Order in this company when another company confirms a Purchase Order addressed to it.">
@@ -15,6 +37,10 @@
                             <div class="mt16">
                                 <field name="intercompany_auto_confirm_so"/>
                                 <label for="intercompany_auto_confirm_so" class="ms-2"/>
+                            </div>
+                            <div class="mt8" invisible="not intercompany_auto_confirm_so">
+                                <field name="intercompany_auto_validate_so_picking"/>
+                                <label for="intercompany_auto_validate_so_picking" class="ms-2"/>
                             </div>
                             <div class="row mt8">
                                 <label for="intercompany_warehouse_id" class="col-lg-4 o_light_label"/>
