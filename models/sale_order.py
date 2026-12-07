@@ -202,7 +202,7 @@ class SaleOrder(models.Model):
         if invoice:
             self.message_post(body=_(
                 'Inter-company invoice %(invoice)s created in draft.',
-                invoice=', '.join(invoice.mapped('name')),
+                invoice=', '.join(invoice.mapped('display_name')),
             ))
         return invoice
 

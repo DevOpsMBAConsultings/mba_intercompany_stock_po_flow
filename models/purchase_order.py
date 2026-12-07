@@ -40,7 +40,7 @@ class PurchaseOrder(models.Model):
         if bills:
             self.message_post(body=_(
                 'Inter-company vendor bill %(bill)s created in draft.',
-                bill=', '.join(bills.mapped('name')),
+                bill=', '.join(bills.mapped('display_name')),
             ))
         return bills
 
