@@ -48,6 +48,11 @@
                             </div>
                         </div>
                     </setting>
+                    <setting id="mba_intercompany_generate_invoices_setting"
+                             company_dependent="1"
+                             help="Create in draft the inter-company invoice and bill when the delivery is validated.">
+                        <field name="intercompany_generate_invoices"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

@@ -54,3 +54,12 @@ class ResCompany(models.Model):
         help='Optional warehouse to assign on auto-created inter-company Sale Orders. '
              'Leave empty to use the company default warehouse.',
     )
+
+    intercompany_generate_invoices = fields.Boolean(
+        string='Generate Inter-Company Invoices',
+        default=False,
+        help='Create in draft the customer invoice of the generated inter-company Sale Order '
+             'and the vendor bill of the source Purchase Order. When the Odoo Enterprise '
+             'module "account_inter_company_rules" is installed, the bill is created by that '
+             'module instead. Nothing is ever posted automatically.',
+    )

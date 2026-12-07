@@ -15,7 +15,24 @@ class StockPicking(models.Model):
     def _action_done(self):
         res = super()._action_done()
         self._trigger_intercompany_receipt_validation()
+        self._trigger_intercompany_invoicing()
         return res
+
+    def _trigger_intercompany_invoicing(self):
+        """Create the inter-company invoice and bill when the supplier ships."""
+        for picking in self:
+            if picking.picking_type_id.code != 'outgoing' or picking.state != 'done':
+                continue
+            sale_order = picking.sale_id
+            if not sale_order:
+                continue
+            purchase_order = sale_order.intercompany_purchase_id
+            if not purchase_order:
+                continue
+            sale_order._intercompany_create_invoice()
+            purchase_order.sudo().with_company(
+                purchase_order.company_id
+            )._intercompany_create_bill()
 
     def _trigger_intercompany_receipt_validation(self):
         """When supplier validates inter-company delivery, auto-validate buyer receipt if enabled."""

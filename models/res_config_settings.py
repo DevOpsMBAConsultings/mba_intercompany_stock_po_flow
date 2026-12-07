@@ -37,3 +37,7 @@ class ResConfigSettings(models.TransientModel):
         related='company_id.intercompany_warehouse_id',
         readonly=False,
     )
+    intercompany_generate_invoices = fields.Boolean(
+        related='company_id.intercompany_generate_invoices',
+        readonly=False,
+    )
