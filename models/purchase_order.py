@@ -1,4 +1,5 @@
-from odoo import Command, UserError, _, fields, models
+from odoo import Command, _, fields, models
+from odoo.exceptions import UserError
 
 
 class PurchaseOrder(models.Model):

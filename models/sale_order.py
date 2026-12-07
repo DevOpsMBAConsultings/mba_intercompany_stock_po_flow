@@ -1,6 +1,7 @@
 from collections import defaultdict
 
-from odoo import Command, UserError, _, fields, models
+from odoo import Command, _, fields, models
+from odoo.exceptions import UserError
 from odoo.tools import float_compare
 
 
