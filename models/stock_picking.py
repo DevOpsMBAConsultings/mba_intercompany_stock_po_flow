@@ -26,7 +26,7 @@ class StockPicking(models.Model):
             sale_order = picking.sale_id
             if not sale_order:
                 continue
-            purchase_order = sale_order.intercompany_purchase_id
+            purchase_order = sale_order.sudo().intercompany_purchase_id
             if not purchase_order:
                 continue
             sale_order._intercompany_create_invoice()
@@ -42,7 +42,7 @@ class StockPicking(models.Model):
         for picking in self:
             if picking.picking_type_code != 'outgoing' or picking.state != 'done':
                 continue
-            po = picking.sale_id.intercompany_purchase_id
+            po = picking.sale_id.sudo().intercompany_purchase_id
             if not po:
                 continue
 
