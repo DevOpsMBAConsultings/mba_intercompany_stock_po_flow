@@ -174,7 +174,7 @@ class SaleOrder(models.Model):
         if line.discount:
             vals['discount'] = line.discount
         # Taxes are company dependent: only the ones usable in the buyer company travel.
-        taxes = line.tax_id.filtered(
+        taxes = line.tax_ids.filtered(
             lambda tax: not tax.company_id or tax.company_id == self.company_id
         )
         if taxes:
